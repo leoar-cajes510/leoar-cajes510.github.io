@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leoar-cajes510.github.io/sitemap.xml
