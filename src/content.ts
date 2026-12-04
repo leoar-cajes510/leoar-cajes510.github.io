@@ -106,64 +106,64 @@ export const skedMedia: ProjectMedia = {
       src: "assets/sked/dashboard.webp",
       title: "Home dashboard",
       category: "Dashboard",
-      alt: "Sked home dashboard screen. The next class, today’s classes, deadlines, events and recent notes share one starting point.",
+      alt: "Sked home dashboard screen. A populated home screen brings the next class, today’s schedule, an upcoming task, an event and recent notes together.",
       appearance: "Light",
       caption:
-        "The next class, today’s classes, deadlines, events and recent notes share one starting point.",
+        "A populated home screen brings the next class, today’s schedule, an upcoming task, an event and recent notes together.",
     },
     {
       src: "assets/sked/daily.webp",
       title: "Daily schedule",
       category: "Academic Scheduling",
-      alt: "Sked daily schedule screen. Choose a day in the active term to see its class sessions and their edit controls.",
+      alt: "Sked daily schedule screen. Browse the active term by day and review class names, course codes, times and session details.",
       appearance: "Light",
       caption:
-        "Choose a day in the active term to see its class sessions and their edit controls.",
+        "Browse the active term by day and review class names, course codes, times and session details.",
     },
     {
       src: "assets/sked/weekly.webp",
       title: "Weekly schedule",
       category: "Academic Scheduling",
-      alt: "Sked weekly schedule screen. Switch to Weekly to scan sessions grouped by day. Each colored card has its own edit control.",
+      alt: "Sked weekly schedule screen. See the week at a glance with color-coded classes, course codes and meeting times.",
       appearance: "Light",
       caption:
-        "Switch to Weekly to scan sessions grouped by day. Each colored card has its own edit control.",
+        "See the week at a glance with color-coded classes, course codes and meeting times.",
     },
     {
       src: "assets/sked/subjects.webp",
       title: "Subject management",
       category: "Academic Management",
-      alt: "Sked subject management screen. Browse subjects for the active semester. Each card offers Add task, Edit and Delete.",
+      alt: "Sked subject management screen. The active term’s subject list keeps course codes and titles visible, with fictional instructor names in place of personal data.",
       appearance: "Light",
       caption:
-        "Browse subjects for the active semester. Each card offers Add task, Edit and Delete.",
+        "The active term’s subject list keeps course codes and titles visible, with fictional instructor names in place of personal data.",
     },
     {
       src: "assets/sked/tasks.webp",
       title: "Tasks",
       category: "Productivity",
-      alt: "Sked tasks screen. Review due, upcoming and completed work. Filter by status or sort by date, priority or subject.",
+      alt: "Sked tasks screen. Review upcoming and completed coursework with due dates, priority, subject, status and task controls.",
       appearance: "Light",
       caption:
-        "Review due, upcoming and completed work. Filter by status or sort by date, priority or subject.",
+        "Review upcoming and completed coursework with due dates, priority, subject, status and task controls.",
     },
     {
       src: "assets/sked/events.webp",
       title: "Events calendar",
       category: "Productivity",
-      alt: "Sked events calendar screen. Move between Calendar and Agenda, browse months and filter the selected day by event type.",
+      alt: "Sked events calendar screen. Browse the month, move between Calendar and Agenda, and filter the selected date by event type.",
       appearance: "Light",
       caption:
-        "Move between Calendar and Agenda, browse months and filter the selected day by event type.",
+        "Browse the month, move between Calendar and Agenda, and filter the selected date by event type.",
     },
     {
       src: "assets/sked/notes.webp",
       title: "Notes",
       category: "Productivity",
-      alt: "Sked notes screen. Search notes, switch between list and grid, or narrow the collection to pinned notes.",
+      alt: "Sked notes screen. The Notes screen includes search, list and grid layouts, pinned-note filters and a saved note.",
       appearance: "Light",
       caption:
-        "Search notes, switch between list and grid, or narrow the collection to pinned notes.",
+        "The Notes screen includes search, list and grid layouts, pinned-note filters and a saved note.",
     },
     {
       src: "assets/sked/search-dark.webp",
@@ -178,19 +178,19 @@ export const skedMedia: ProjectMedia = {
       src: "assets/sked/appearance-light.webp",
       title: "Appearance",
       category: "Personalization",
-      alt: "Sked appearance screen. Sked Daylight uses pale surfaces. Open the Midnight capture to compare the same controls.",
+      alt: "Sked appearance screen. The appearance settings show Daylight, Midnight and System options in the app’s light theme.",
       appearance: "Light",
       caption:
-        "Sked Daylight uses pale surfaces. Open the Midnight capture to compare the same controls.",
+        "The appearance settings show Daylight, Midnight and System options in the app’s light theme.",
     },
     {
       src: "assets/sked/appearance-dark.webp",
       title: "Appearance",
       category: "Personalization",
-      alt: "Sked appearance screen. Sked Midnight keeps the same controls on dark surfaces. System follows the Android preference.",
+      alt: "Sked appearance screen. The appearance settings show the same Daylight, Midnight and System options in the dark theme.",
       appearance: "Dark",
       caption:
-        "Sked Midnight keeps the same controls on dark surfaces. System follows the Android preference.",
+        "The appearance settings show the same Daylight, Midnight and System options in the dark theme.",
     },
   ],
   trailer: {
@@ -198,7 +198,7 @@ export const skedMedia: ProjectMedia = {
     poster: "assets/sked/trailer-poster.webp",
     captions: "assets/sked/trailer.en.vtt",
     description:
-      "42-second animated product showcase using authentic Sked captures. Academic records are masked throughout.",
+      "A 42-second animated showcase built from the same readable, portfolio-ready Sked captures.",
   },
 };
 export const journey = [

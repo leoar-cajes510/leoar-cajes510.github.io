@@ -509,6 +509,12 @@ dialog::backdrop {
   grid-column: 1 / -1;
   margin-top: 0;
 }
+.sked .privacy-note {
+  grid-column: 1 / -1;
+  margin: 0.5rem 1.5rem 0.6rem;
+  color: #535c7b;
+  font-size: 0.78rem;
+}
 .gallery {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -527,7 +533,7 @@ dialog::backdrop {
 .phone {
   grid-area: 1 / 1;
   width: min(45%, 14rem);
-  aspect-ratio: 720 / 1480;
+  aspect-ratio: 1080 / 2400;
   border: clamp(4px, 0.55vw, 8px) solid #061125;
   border-radius: clamp(0.85rem, 1.7vw, 1.9rem);
   background: #061125;
@@ -840,7 +846,7 @@ dialog::backdrop {
     width: fit-content;
   }
   .gallery-stage {
-    min-height: 19rem;
+    min-height: 35rem;
   }
   .phone {
     width: min(46%, 11rem);
@@ -921,7 +927,7 @@ dialog::backdrop {
   transform: none;
 }
 .gallery .phone {
-  width: min(68%, 20rem);
+  width: min(60%, 16rem);
 }
 .gallery-stage {
   touch-action: pan-y;
@@ -992,7 +998,7 @@ dialog::backdrop {
     font-size: 0.87rem;
   }
   .gallery .phone {
-    width: min(72%, 17rem);
+    width: min(72%, 14rem);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

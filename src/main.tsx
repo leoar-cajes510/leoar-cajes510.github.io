@@ -99,7 +99,7 @@ function SkedStory({ screens }: { screens: ProjectMedia["screens"] }) {
     {
       screen: 0,
       title: "Start with the next class",
-      copy: "Home gathers the next class and the work coming up. Personal records are masked in these captures.",
+      copy: "Home brings the next class, upcoming coursework and academic activity into one view.",
     },
     {
       screen: 2,
@@ -195,6 +195,7 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
 
   return (
     <>
+      <p className="privacy-note">Selected personal information has been anonymized for demonstration purposes.</p>
       {screen && (
         <section
           className="gallery"
