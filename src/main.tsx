@@ -403,62 +403,33 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
   );
 }
 
+function CertificateImage({ src, alt }: { src: string; alt: string }) {
+  return <span className="certificate-sheet">
+    <img src={asset(src)} alt={alt} loading="lazy" decoding="async" />
+  </span>;
+}
+
 function CredentialRow({ item }: { item: Credential }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <article className="credential">
+      {item.preview && <>
+        <button className="certificate-preview" aria-label={"Enlarge certificate: " + item.title}
+          onClick={() => dialog.current?.showModal()}>
+          <CertificateImage src={item.preview} alt="" />
+          <span className="enlarge-icon" aria-hidden="true">⤢</span>
+        </button>
+        <dialog className="media-dialog certificate-dialog" ref={dialog} aria-label={item.title}>
+          <form method="dialog"><button>Close preview</button></form>
+          <CertificateImage src={item.preview} alt={item.title + " certificate"} />
+        </dialog>
+      </>}
       <time dateTime={item.iso}>{item.date}</time>
-      <div>
-        <h3>{item.title}</h3>
-        <p>{item.issuer} · Coursera</p>
-        <p className="code">{item.id}</p>
-      </div>
+      <h3>{item.title}</h3>
+      <p>{item.issuer} · Coursera</p>
       <div className="credential-links">
-        <a
-          href={"https://coursera.org/share/" + item.share}
-          aria-label={"View credential: " + item.title}
-        >
-          View credential ↗
-        </a>
-        <a
-          href={"https://coursera.org/verify/" + item.id}
-          aria-label={"Verify credential: " + item.title}
-        >
-          Verify ↗
-        </a>
-        {item.preview && (
-          <>
-            <button
-              className="certificate-preview"
-              aria-label={"Enlarge certificate: " + item.title}
-              onClick={() => dialog.current?.showModal()}
-            >
-              <img
-                src={asset(item.thumbnail ?? item.preview)}
-                width="520"
-                height="272"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-              <span>Enlarge certificate ↗</span>
-            </button>
-            <dialog
-              className="media-dialog"
-              ref={dialog}
-              aria-label={item.title}
-            >
-              <form method="dialog">
-                <button>Close preview</button>
-              </form>
-              <img
-                src={asset(item.preview)}
-                alt={item.title + " certificate"}
-                loading="lazy"
-              />
-            </dialog>
-          </>
-        )}
+        <a href={"https://coursera.org/share/" + item.share} aria-label={"View credential: " + item.title}>View credential ↗</a>
+        <a href={"https://coursera.org/verify/" + item.id} aria-label={"Verify credential: " + item.title}>Verify ↗</a>
       </div>
     </article>
   );
@@ -699,7 +670,7 @@ function App() {
           <div className="shell section">
             <h2 data-reveal>Course credentials</h2>
             <p className="credential-note">
-              Certificate images from the official Coursera verification pages.
+              A commitment to continuous learning and professional development.
             </p>
             <div className="credentials">
               {(credentials as Credential[]).map((item) => (

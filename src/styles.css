@@ -303,23 +303,24 @@ summary {
   margin-top: 0.55rem;
 }
 .credentials {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1rem, 2vw, 2rem);
 }
 .credential {
-  display: grid;
-  grid-template-columns: 10rem 1fr auto;
-  align-items: start;
-  gap: 1rem;
-  padding-block: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5rem;
+  min-width: 0;
   border-top: 1px solid #021a5450;
+  padding-top: .8rem;
 }
-.credential h3 + p {
-  margin-top: 0.6rem;
-}
-.credential-links {
-  display: grid;
-  gap: 0.5rem;
-}
+.credential h3 { font-size: clamp(1.25rem, 2vw, 1.8rem); }
+.credential time { margin-top: .35rem; }
+.credential-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: auto; }
+.credential-links a { display: inline-flex; align-items: center; min-height: 44px; }
 dialog {
   max-width: min(90vw, 65rem);
   color: var(--navy);
@@ -395,15 +396,8 @@ dialog::backdrop {
     justify-self: start;
     width: min(100%, 23rem);
   }
-  .credential {
-    grid-template-columns: 1fr;
-    gap: 0.55rem;
-  }
-  .credential-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-  }
+  .credentials { grid-template-columns: 1fr; }
+  .credential { gap: .4rem; }
   .nav nav a {
     font-size: 0.78rem;
     padding-block: 0.45rem;
@@ -717,26 +711,39 @@ dialog::backdrop {
 .stayora-concept figcaption {
   color: #f4f6fa;
 }
-.certificate-preview {
-  justify-self: start;
-  width: min(10rem, 100%);
-  padding: 0;
-  font-size: 0.78rem;
-  text-align: left;
-}
-.certificate-preview img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
+.certificate-preview { position: relative; width: 100%; padding: 0; border: 0; cursor: zoom-in; background: white; }
+.certificate-sheet {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1198 / 928;
   background: white;
 }
-.certificate-preview span {
+/* Show the paper boundary within Coursera's padded 1772 x 928 image. */
+.certificate-sheet img, .certificate-dialog .certificate-sheet img {
   display: block;
-  padding: 0.3rem 0.4rem;
+  width: 147.9132%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin-left: -23.8731%;
 }
-.certificate-preview:hover {
-  background: var(--blush);
+/* Conceal the printed verification URL on the portfolio's display copies. */
+.certificate-sheet::after {
+  content: "";
+  position: absolute;
+  left: 68.7%;
+  right: 4.6%;
+  top: 82.2%;
+  bottom: 13.8%;
+  background: white;
 }
+.certificate-dialog .certificate-sheet { width: min(80vw, 93vh, 58rem); }
+.enlarge-icon {
+  position: absolute; bottom: .45rem; right: .45rem;
+  padding: .1rem .45rem; color: var(--paper); background: var(--navy);
+}
+.certificate-preview:hover .enlarge-icon { background: var(--blush); color: var(--navy); }
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -1004,3 +1011,7 @@ dialog::backdrop {
   }
 }
 #sked { scroll-margin-top: 5rem; }
+@media (min-width: 500px) and (max-width: 740px) {
+  .credential { display: grid; grid-template-columns: 40% 1fr; gap: .35rem 1.2rem; align-content: start; }
+  .credential .certificate-preview { grid-row: span 4; }
+}
