@@ -94,18 +94,92 @@ function Navigation() {
   );
 }
 
+function SkedStory({ screens }: { screens: ProjectMedia["screens"] }) {
+  const chapters = [
+    {
+      screen: 0,
+      title: "Start with the next class",
+      copy: "Home gathers the next class and the work coming up. Personal records are masked in these captures.",
+    },
+    {
+      screen: 2,
+      title: "Open the week",
+      copy: "Daily and weekly views use the same active semester. In Weekly, color-coded sessions sit under their respective days.",
+    },
+    {
+      screen: 4,
+      title: "Pick up the work",
+      copy: "From a subject card, Add task leads into academic task planning. Tasks, Events and Notes each have their own place in the bottom navigation.",
+    },
+  ];
+  const [active, setActive] = useState(0);
+  const story = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const nodes =
+      story.current?.querySelectorAll<HTMLElement>("[data-chapter]");
+    if (!nodes) return;
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting)
+            setActive(Number((entry.target as HTMLElement).dataset.chapter));
+      },
+      { rootMargin: "-32% 0px -32% 0px" },
+    );
+    nodes.forEach((node) => watcher.observe(node));
+    return () => watcher.disconnect();
+  }, []);
+  return (
+    <div className="sked-story" ref={story}>
+      <div className="story-devices" aria-hidden="true">
+        <img
+          className="story-back"
+          src={asset(screens[1].src)}
+          alt=""
+          loading="lazy"
+        />
+        <img
+          key={active}
+          className="story-front"
+          src={asset(screens[chapters[active].screen].src)}
+          alt=""
+          loading="lazy"
+        />
+      </div>
+      <div>
+        {chapters.map((chapter, i) => (
+          <article key={chapter.screen} data-chapter={i}>
+            <h4>{chapter.title}</h4>
+            <p>{chapter.copy}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function MediaShowcase({ media }: { media: ProjectMedia }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const screen = media.screens[index];
-  const companion =
-    screen &&
-    media.screens.find(
-      (other) =>
-        other.title === screen.title && other.appearance !== screen.appearance,
+  const companion = media.screens.find(
+    (other) =>
+      other.title === screen.title && other.appearance !== screen.appearance,
+  );
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const suppressTapUntil = useRef(0);
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = rail.current;
+    const current = strip?.querySelector<HTMLButtonElement>(
+      '[aria-pressed="true"]',
     );
+    if (strip && current)
+      strip.scrollLeft =
+        current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+  }, [index]);
   const trailer = media.trailer;
 
   useEffect(() => {
@@ -122,8 +196,40 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
   return (
     <>
       {screen && (
-        <section className="gallery" aria-label="Sked application screenshots">
-          <div className="gallery-stage">
+        <section
+          className="gallery"
+          aria-label="Sked application screenshots"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              move(event.key === "ArrowRight" ? 1 : -1);
+            }
+          }}
+        >
+          <div
+            className="gallery-stage"
+            onTouchStart={(event) => {
+              const t = event.touches[0];
+              touch.current = { x: t.clientX, y: t.clientY };
+              suppressTapUntil.current = 0;
+            }}
+            onTouchEnd={(event) => {
+              if (!touch.current) return;
+              const dx = event.changedTouches[0].clientX - touch.current.x;
+              const dy = event.changedTouches[0].clientY - touch.current.y;
+              touch.current = null;
+              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                suppressTapUntil.current = performance.now() + 400;
+                move(dx < 0 ? 1 : -1);
+              }
+            }}
+            onClickCapture={(event) => {
+              if (event.detail > 0 && performance.now() < suppressTapUntil.current) {
+                event.stopPropagation();
+                suppressTapUntil.current = 0;
+              }
+            }}
+          >
             {companion && (
               <div className="phone phone-echo" aria-hidden="true">
                 <img
@@ -155,24 +261,34 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
               aria-live="polite"
               aria-atomic="true"
             >
-              <p className="code">{screen.appearance} appearance</p>
+              <p className="code">
+                {screen.category} · {screen.appearance} · {index + 1} /{" "}
+                {media.screens.length}
+              </p>
               <strong>{screen.title}</strong>
               <p>{screen.caption}</p>
             </div>
             {media.screens.length > 1 && (
               <>
-                <div className="screen-picks" aria-label="Choose a screenshot">
-                  {media.screens.map((item, position) => (
-                    <button
-                      type="button"
-                      key={item.src}
-                      aria-pressed={position === index}
-                      onClick={() => setIndex(position)}
-                    >
-                      {item.title} · {item.appearance}
-                    </button>
-                  ))}
-                </div>
+                <label className="chapter-select">
+                  Explore a category
+                  <select
+                    value={screen.category}
+                    onChange={(event) =>
+                      setIndex(
+                        media.screens.findIndex(
+                          (item) => item.category === event.target.value,
+                        ),
+                      )
+                    }
+                  >
+                    {[
+                      ...new Set(media.screens.map((item) => item.category)),
+                    ].map((group) => (
+                      <option key={group}>{group}</option>
+                    ))}
+                  </select>
+                </label>
                 <div className="gallery-actions">
                   <button
                     type="button"
@@ -198,6 +314,26 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
               </>
             )}
           </div>
+          <div
+            className="thumbnail-rail"
+            ref={rail}
+            aria-label="Screenshot thumbnails"
+          >
+            {media.screens.map((item, position) => (
+              <button
+                key={item.src}
+                aria-label={item.title + " · " + item.appearance}
+                aria-pressed={position === index}
+                onClick={() => setIndex(position)}
+              >
+                <img src={asset(item.src)} alt="" loading="lazy" />
+                <span>
+                  {item.title}
+                  {item.title === "Appearance" ? " · " + item.appearance : ""}
+                </span>
+              </button>
+            ))}
+          </div>
           <dialog
             className="media-dialog screen-dialog"
             ref={dialog}
@@ -207,6 +343,13 @@ function MediaShowcase({ media }: { media: ProjectMedia }) {
               <button>Close preview</button>
             </form>
             <img src={asset(screen.src)} alt={screen.alt} loading="lazy" />
+            <div className="dialog-nav">
+              <button onClick={() => move(-1)}>Previous</button>
+              <span aria-live="polite">
+                {index + 1} / {media.screens.length}
+              </span>
+              <button onClick={() => move(1)}>Next</button>
+            </div>
           </dialog>
         </section>
       )}
@@ -422,7 +565,7 @@ function App() {
         <section id="projects" tabIndex={-1} className="paper">
           <div className="shell section">
             <h2 data-reveal>Selected projects</h2>
-            <article className="project sked">
+            <article id="sked" className="project sked">
               <div className="project-mast">
                 <img
                   className="sked-mark"
@@ -476,6 +619,7 @@ function App() {
                   </div>
                 </details>
               </div>
+              <SkedStory screens={skedMedia.screens} />
               <MediaShowcase media={skedMedia} />
             </article>
             <article className="project stayora">

@@ -83,6 +83,7 @@ export interface Credential {
   thumbnail?: string;
 }
 export interface Screen {
+  category: string;
   src: string;
   alt: string;
   title: string;
@@ -102,28 +103,94 @@ export interface ProjectMedia {
 export const skedMedia: ProjectMedia = {
   screens: [
     {
-      src: "assets/sked/appearance-light.webp",
-      alt: "Sked’s Appearance screen with Daylight selected and Midnight and Follow Android appearance available.",
-      title: "Appearance",
+      src: "assets/sked/dashboard.webp",
+      title: "Home dashboard",
+      category: "Dashboard",
+      alt: "Sked home dashboard screen. The next class, today’s classes, deadlines, events and recent notes share one starting point.",
       appearance: "Light",
       caption:
-        "Sked Daylight uses a pale surface and navy accents. Follow Android appearance lets Sked match the device setting.",
+        "The next class, today’s classes, deadlines, events and recent notes share one starting point.",
     },
     {
-      src: "assets/sked/appearance-dark.webp",
-      alt: "Sked’s Appearance screen in its navy Midnight theme, with Midnight selected.",
-      title: "Appearance",
-      appearance: "Dark",
+      src: "assets/sked/daily.webp",
+      title: "Daily schedule",
+      category: "Academic Scheduling",
+      alt: "Sked daily schedule screen. Choose a day in the active term to see its class sessions and their edit controls.",
+      appearance: "Light",
       caption:
-        "Sked Midnight keeps the same controls and layout on dark navy surfaces.",
+        "Choose a day in the active term to see its class sessions and their edit controls.",
+    },
+    {
+      src: "assets/sked/weekly.webp",
+      title: "Weekly schedule",
+      category: "Academic Scheduling",
+      alt: "Sked weekly schedule screen. Switch to Weekly to scan sessions grouped by day. Each colored card has its own edit control.",
+      appearance: "Light",
+      caption:
+        "Switch to Weekly to scan sessions grouped by day. Each colored card has its own edit control.",
+    },
+    {
+      src: "assets/sked/subjects.webp",
+      title: "Subject management",
+      category: "Academic Management",
+      alt: "Sked subject management screen. Browse subjects for the active semester. Each card offers Add task, Edit and Delete.",
+      appearance: "Light",
+      caption:
+        "Browse subjects for the active semester. Each card offers Add task, Edit and Delete.",
+    },
+    {
+      src: "assets/sked/tasks.webp",
+      title: "Tasks",
+      category: "Productivity",
+      alt: "Sked tasks screen. Review due, upcoming and completed work. Filter by status or sort by date, priority or subject.",
+      appearance: "Light",
+      caption:
+        "Review due, upcoming and completed work. Filter by status or sort by date, priority or subject.",
+    },
+    {
+      src: "assets/sked/events.webp",
+      title: "Events calendar",
+      category: "Productivity",
+      alt: "Sked events calendar screen. Move between Calendar and Agenda, browse months and filter the selected day by event type.",
+      appearance: "Light",
+      caption:
+        "Move between Calendar and Agenda, browse months and filter the selected day by event type.",
+    },
+    {
+      src: "assets/sked/notes.webp",
+      title: "Notes",
+      category: "Productivity",
+      alt: "Sked notes screen. Search notes, switch between list and grid, or narrow the collection to pinned notes.",
+      appearance: "Light",
+      caption:
+        "Search notes, switch between list and grid, or narrow the collection to pinned notes.",
     },
     {
       src: "assets/sked/search-dark.webp",
-      alt: "Sked’s empty Search screen in dark appearance, with Subjects, Classes, Tasks, Events and Notes tabs.",
       title: "Academic search",
+      category: "Productivity",
+      alt: "Sked academic search screen. Search across subjects, classes, tasks, events and notes from one field.",
       appearance: "Dark",
       caption:
-        "The search interface groups results by subjects, classes, tasks, events and notes. The capture shows the empty state.",
+        "Search across subjects, classes, tasks, events and notes from one field.",
+    },
+    {
+      src: "assets/sked/appearance-light.webp",
+      title: "Appearance",
+      category: "Personalization",
+      alt: "Sked appearance screen. Sked Daylight uses pale surfaces. Open the Midnight capture to compare the same controls.",
+      appearance: "Light",
+      caption:
+        "Sked Daylight uses pale surfaces. Open the Midnight capture to compare the same controls.",
+    },
+    {
+      src: "assets/sked/appearance-dark.webp",
+      title: "Appearance",
+      category: "Personalization",
+      alt: "Sked appearance screen. Sked Midnight keeps the same controls on dark surfaces. System follows the Android preference.",
+      appearance: "Dark",
+      caption:
+        "Sked Midnight keeps the same controls on dark surfaces. System follows the Android preference.",
     },
   ],
   trailer: {
@@ -131,7 +198,7 @@ export const skedMedia: ProjectMedia = {
     poster: "assets/sked/trailer-poster.webp",
     captions: "assets/sked/trailer.en.vtt",
     description:
-      "Sked product trailer. Animated presentation of authentic Android captures showing academic search and the Daylight and Midnight appearances.",
+      "42-second animated product showcase using authentic Sked captures. Academic records are masked throughout.",
   },
 };
 export const journey = [

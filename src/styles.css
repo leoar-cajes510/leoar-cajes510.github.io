@@ -864,3 +864,143 @@ dialog::backdrop {
 .phone-main:only-child:hover {
   transform: rotate(-2deg) translateY(-0.3rem);
 }
+.sked-story {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  padding: 4% 6%;
+  color: #ecf6ff;
+  background: #102555;
+}
+.story-devices {
+  position: sticky;
+  top: 18vh;
+  align-self: start;
+  height: min(62vh, 36rem);
+  display: grid;
+  place-items: center;
+}
+.story-devices img {
+  grid-area: 1/1;
+  height: 82%;
+  width: auto;
+  max-width: 73%;
+  object-fit: contain;
+  border: 5px solid #08152c;
+  border-radius: 1.2rem;
+  box-shadow: 0 12px 30px #06112580;
+}
+.story-back {
+  transform: translate(23%, -5%) rotate(7deg) scale(0.88);
+}
+.story-front {
+  transform: translateX(-16%) rotate(-3deg);
+}
+.sked-story article {
+  min-height: 42vh;
+  display: grid;
+  align-content: center;
+}
+.sked-story h4 {
+  font: 650 clamp(1.55rem, 3.6vw, 3.7rem)/1.08 var(--display);
+  margin: 0 0 0.7rem;
+  letter-spacing: -0.035em;
+}
+.sked-story p {
+  max-width: 36ch;
+}
+.gallery .phone-main:only-child {
+  transform: none;
+}
+.gallery .phone {
+  width: min(68%, 20rem);
+}
+.gallery-stage {
+  touch-action: pan-y;
+}
+.chapter-select {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.15rem;
+}
+.chapter-select select {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 44px;
+  padding: 0.4rem;
+  color: #102555;
+  font: inherit;
+}
+.thumbnail-rail {
+  grid-column: 1/-1;
+  display: flex;
+  overflow-x: auto;
+  position: relative;
+  min-width: 0;
+  padding: 0.8rem;
+  gap: 0.55rem;
+}
+.thumbnail-rail button {
+  flex: 0 0 7.5rem;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  align-content: start;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  border-color: #7791bc;
+}
+.thumbnail-rail img {
+  height: 5rem;
+  width: auto;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+}
+.thumbnail-rail button[aria-pressed="true"] {
+  background: #d6e6ff;
+  color: #0c1d42;
+}
+.dialog-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+@media (max-width: 740px) {
+  .story-devices {
+    height: 35vh;
+    top: 24vh;
+  }
+  .sked-story {
+    padding: 5% 4%;
+    grid-template-columns: 0.83fr 1fr;
+  }
+  .sked-story article {
+    min-height: 43vh;
+  }
+  .sked-story p {
+    font-size: 0.87rem;
+  }
+  .gallery .phone {
+    width: min(72%, 17rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-front {
+    animation: story-enter 0.45s ease-out both;
+  }
+  @keyframes story-enter {
+    from {
+      opacity: 0.3;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+#sked { scroll-margin-top: 5rem; }
